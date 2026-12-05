@@ -1,0 +1,37 @@
+// ETH tomorrow: sharpest price call
+// (make.fun u-hamsyh-eth-tomorrow-sharpest-price-call-wins-3-9e1074d0).
+// Writes a short forecast (<= 600 chars) to /output/entry.txt.
+//
+// Snapshot 2026-12-05 16:55 UTC (Binance public klines + CoinGecko):
+//   ETH/USDT last 1,293; 24h -16.4%; daily closes Dec 2 1,647 | Dec 3 1,614 |
+//   Dec 4 1,414; Dec 5 low 1,243 (12:00 4h bar); 4h closes since then 1,288,
+//   1,293. Pre-flush 4h range floor ~1,360-1,390 (Dec 5 00:00-08:00 bars).
+//   BTC 42,846 holding a 42,000 floor; ~$3.6B crypto liquidations reported.
+// Judge order: 1) call + thesis + concrete invalidation; 2) causal mechanism;
+// 3) one view at full strength; 4) checkable invalidation; 5) tight.
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const LIMIT = 600;
+
+const candidates: string[] = [
+  "ETH closes tomorrow at $1,360, up ~5%. Thesis: the 16% liquidation cascade flushed leveraged longs and the $1,243 low has held two 4h bars, so with BTC defending $42,000 a weekend short-covering bounce runs into the $1,360-1,390 shelf where the breakdown started. Invalidation: any 4h close below $1,240.",
+  "ETH $1,200 tomorrow: the bounce off $1,243 is on falling volume, so the low breaks. Invalidation: 4h close above $1,330.",
+  "ETH up to $1,330: oversold after a 16% day. Invalidation: below $1,240.",
+  "ETH $1,290 flat: weekend chop between $1,243 and $1,330 after the flush. Invalidation: daily close outside that range.",
+  "ETH $1,400: shorts crowded below $1,300 get squeezed to Thursday's close. Invalidation: $1,240.",
+];
+
+const pick = candidates[0];
+
+function check(t0: string): string {
+  const t = t0.trim();
+  const n = [...t].length;
+  if (n < 1 || n > LIMIT) throw new Error(`length ${n} outside 1..${LIMIT}`);
+  return t;
+}
+
+const text = check(pick);
+const outDir = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, text, "utf8");
+console.log(`${[...text].length} chars: ${text}`);
