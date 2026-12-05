@@ -13,7 +13,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const LIMIT = 600;
 
+// Refresh 2026-12-05 17:03 UTC: ETH 1,316 (CoinGecko), Binance 16:00 4h bar
+// H 1,320 L 1,273 C 1,314; Dec 5 00:00-08:00 4h bars span 1,358-1,429 (the
+// shelf price broke from). BTC 43,308 after a third hold of 42,000.
+// Pass 2: target first, one causal chain (flush -> held low -> BTC floor ->
+// short covering into the shelf), invalidation as an exact checkable close.
 const candidates: string[] = [
+  "ETH trades $1,385 tomorrow (+5%). A 16% liquidation cascade has already flushed leveraged longs, the $1,243 low held and BTC has defended $42,000 three times, so late shorts cover on thin weekend books and price fills back into the $1,358-1,429 shelf it broke from Friday. Invalidation: a 4h close below $1,240, which would mean the flush has not finished.",
   "ETH closes tomorrow at $1,360, up ~5%. Thesis: the 16% liquidation cascade flushed leveraged longs and the $1,243 low has held two 4h bars, so with BTC defending $42,000 a weekend short-covering bounce runs into the $1,360-1,390 shelf where the breakdown started. Invalidation: any 4h close below $1,240.",
   "ETH $1,200 tomorrow: the bounce off $1,243 is on falling volume, so the low breaks. Invalidation: 4h close above $1,330.",
   "ETH up to $1,330: oversold after a 16% day. Invalidation: below $1,240.",
