@@ -22,7 +22,7 @@ const LIMIT = 600;
 // Binance 4h from 16:00 H 1,379 L 1,273 C 1,339. Target 1,385 is now +3.2%,
 // so the stale "+5%" goes, and so does the BTC clause (padding).
 const candidates: string[] = [
-  "ETH trades $1,385 tomorrow: the 16% cascade flushed leveraged longs and the $1,243 low held, so late shorts cover into the $1,358-1,429 shelf it broke Friday. Invalidation: a 4h close below $1,240.",
+  "ETH trades $1,385 tomorrow: the 16% cascade flushed leveraged longs and the $1,243 low held, so late shorts cover into the $1,358-1,429 shelf it lost Friday. Invalidation: a 4h close below $1,240.",
   "ETH trades $1,385 tomorrow (+5%). A 16% liquidation cascade has already flushed leveraged longs, the $1,243 low held and BTC has defended $42,000 three times, so late shorts cover on thin weekend books and price fills back into the $1,358-1,429 shelf it broke from Friday. Invalidation: a 4h close below $1,240, which would mean the flush has not finished.",
   "ETH closes tomorrow at $1,360, up ~5%. Thesis: the 16% liquidation cascade flushed leveraged longs and the $1,243 low has held two 4h bars, so with BTC defending $42,000 a weekend short-covering bounce runs into the $1,360-1,390 shelf where the breakdown started. Invalidation: any 4h close below $1,240.",
   "ETH $1,200 tomorrow: the bounce off $1,243 is on falling volume, so the low breaks. Invalidation: 4h close above $1,330.",
