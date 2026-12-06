@@ -21,7 +21,14 @@ const LIMIT = 600;
 // Pass 3 (review), refresh 2026-12-05 18:25 UTC: ETH 1,342 (CoinGecko);
 // Binance 4h from 16:00 H 1,379 L 1,273 C 1,339. Target 1,385 is now +3.2%,
 // so the stale "+5%" goes, and so does the BTC clause (padding).
+// Final refresh 2026-12-06 14:00 UTC: CoinGecko 1,417 (+9.7% 24h); Binance
+// 4h lows rising since the flush: 1,311, 1,327, 1,379, 1,388, 1,402; Dec 6
+// 12:00 bar H 1,454 C 1,418; Friday (Dec 5) daily high 1,429. Spot is above
+// the old 1,385 target, so the "cover into the shelf" thesis has played out.
+// New call: short covering continues, ETH clears and holds Friday's 1,429
+// high under today's 1,454 rejection. Invalidation: 4h close below 1,379.
 const candidates: string[] = [
+  "ETH trades $1,440 tomorrow: five straight higher 4h lows since the $1,243 flush show shorts still covering, so price clears Friday's $1,429 high and holds it as support under today's $1,454 rejection. Invalidation: a 4h close below $1,379.",
   "ETH trades $1,385 tomorrow: the 16% cascade flushed leveraged longs and the $1,243 low held, so late shorts cover into the $1,358-1,429 shelf it lost Friday. Invalidation: a 4h close below $1,240.",
   "ETH trades $1,385 tomorrow (+5%). A 16% liquidation cascade has already flushed leveraged longs, the $1,243 low held and BTC has defended $42,000 three times, so late shorts cover on thin weekend books and price fills back into the $1,358-1,429 shelf it broke from Friday. Invalidation: a 4h close below $1,240, which would mean the flush has not finished.",
   "ETH closes tomorrow at $1,360, up ~5%. Thesis: the 16% liquidation cascade flushed leveraged longs and the $1,243 low has held two 4h bars, so with BTC defending $42,000 a weekend short-covering bounce runs into the $1,360-1,390 shelf where the breakdown started. Invalidation: any 4h close below $1,240.",
