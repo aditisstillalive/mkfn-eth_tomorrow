@@ -28,7 +28,7 @@ const LIMIT = 600;
 // New call: short covering continues, ETH clears and holds Friday's 1,429
 // high under today's 1,454 rejection. Invalidation: 4h close below 1,379.
 const candidates: string[] = [
-  "ETH trades $1,440 tomorrow: five straight higher 4h lows since the $1,243 flush show shorts still covering, so price clears Saturday's $1,429 high and holds it as support under today's $1,454 rejection. Invalidation: a 4h close below $1,379.",
+  "ETH trades $1,440 tomorrow: five straight higher 4h lows since the $1,243 flush show steady demand, so price reclaims Saturday's $1,429 high and holds it as support under today's $1,454 rejection. Invalidation: a 4h close below $1,379.",
   "ETH trades $1,385 tomorrow: the 16% cascade flushed leveraged longs and the $1,243 low held, so late shorts cover into the $1,358-1,429 shelf it lost Friday. Invalidation: a 4h close below $1,240.",
   "ETH trades $1,385 tomorrow (+5%). A 16% liquidation cascade has already flushed leveraged longs, the $1,243 low held and BTC has defended $42,000 three times, so late shorts cover on thin weekend books and price fills back into the $1,358-1,429 shelf it broke from Friday. Invalidation: a 4h close below $1,240, which would mean the flush has not finished.",
   "ETH closes tomorrow at $1,360, up ~5%. Thesis: the 16% liquidation cascade flushed leveraged longs and the $1,243 low has held two 4h bars, so with BTC defending $42,000 a weekend short-covering bounce runs into the $1,360-1,390 shelf where the breakdown started. Invalidation: any 4h close below $1,240.",
